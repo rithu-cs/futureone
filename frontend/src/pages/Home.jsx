@@ -95,7 +95,7 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 opacity-40 dark:opacity-30" style={{
           backgroundImage: 'radial-gradient(circle at 20% 30%, rgba(59,130,246,0.15) 0, transparent 40%), radial-gradient(circle at 80% 70%, rgba(14,165,233,0.15) 0, transparent 40%)'
         }}/>
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-12 md:py-20 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-6 pb-10 md:pt-10 md:pb-14 grid lg:grid-cols-2 gap-12 items-center">
           <div>
           <Badge variant="outline" className="mb-6 border-blue-500/30 bg-blue-500/5 text-blue-600 dark:text-blue-400" data-testid="hero-badge">
             <Sparkles className="h-3 w-3 mr-1.5" /> India's career-focused learning platform
@@ -132,7 +132,7 @@ export default function Home() {
       </section>
 
       {/* Stats */}
-      <section data-testid="stats-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+      <section data-testid="stats-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           <Counter end={10000} suffix="+" label="Students"/>
           <Counter end={25} suffix="+" label="Industry Courses"/>
@@ -142,7 +142,7 @@ export default function Home() {
       </section>
 
       {/* About */}
-      <section data-testid="about-section" className="max-w-5xl mx-auto px-6 lg:px-12 py-20 text-center">
+      <section data-testid="about-section" className="max-w-5xl mx-auto px-6 lg:px-12 py-10 text-center">
         <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">About FutureOne</div>
         <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight mb-6">Building Skills That Matter</h2>
         <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
@@ -151,7 +151,7 @@ export default function Home() {
       </section>
 
       {/* Why Choose */}
-      <section data-testid="why-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+      <section data-testid="why-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-10">
         <div className="text-center mb-12">
           <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">Why FutureOne</div>
           <h2 className="font-display text-3xl md:text-5xl font-bold">Built for learners who mean business.</h2>
@@ -170,7 +170,7 @@ export default function Home() {
       </section>
 
       {/* Learning Journey */}
-      <section data-testid="journey-section" className="bg-blue-50/40 dark:bg-blue-950/10 py-20">
+      <section data-testid="journey-section" className="bg-blue-50/40 dark:bg-blue-950/10 py-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-12">
             <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">Learning Journey</div>
@@ -192,7 +192,7 @@ export default function Home() {
       </section>
 
       {/* Featured Courses */}
-      <section data-testid="featured-courses-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+      <section data-testid="featured-courses-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-10">
         <div className="flex items-end justify-between mb-12 gap-4 flex-wrap">
           <div>
             <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">Featured Courses</div>
@@ -227,8 +227,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section data-testid="testimonials-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+      {/* Testimonials removed for compact layout */}
+      {false && (<>{/*
+      <section data-testid="testimonials-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-10">
         <div className="text-center mb-12">
           <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">Student Stories</div>
           <h2 className="font-display text-3xl md:text-5xl font-bold">Real learners. Real outcomes.</h2>
@@ -253,7 +254,7 @@ export default function Home() {
       </section>
 
       {/* Placement & Career Support */}
-      <section data-testid="placement-section" className="bg-gradient-to-br from-blue-600 to-sky-500 dark:from-blue-700 dark:to-sky-700 py-20 text-white">
+      <section data-testid="placement-section" className="bg-gradient-to-br from-blue-600 to-sky-500 dark:from-blue-700 dark:to-sky-700 py-10 text-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-12">
             <div className="text-xs uppercase tracking-[0.25em] text-blue-100 mb-3">Career Support</div>
@@ -272,7 +273,7 @@ export default function Home() {
       </section>
 
       {/* CTA before footer */}
-      <section data-testid="cta-section" className="max-w-5xl mx-auto px-6 py-20 text-center">
+      <section data-testid="cta-section" className="max-w-5xl mx-auto px-6 py-10 text-center">
         <h2 className="font-display text-3xl md:text-5xl font-extrabold mb-4">Ready to Build Your Future?</h2>
         <p className="text-muted-foreground mb-8">Join thousands of learners advancing their careers with FutureOne.</p>
         <div className="flex flex-wrap gap-3 justify-center">
@@ -282,8 +283,9 @@ export default function Home() {
         </div>
       </section>
 
+*/}</>)}
       {/* FAQ */}
-      <section data-testid="faq-section" className="max-w-3xl mx-auto px-6 lg:px-12 py-20">
+      <section data-testid="faq-section" className="max-w-3xl mx-auto px-6 lg:px-12 py-10">
         <div className="text-center mb-10">
           <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">FAQ</div>
           <h2 className="font-display text-3xl md:text-5xl font-bold">Frequently asked questions</h2>
@@ -299,7 +301,7 @@ export default function Home() {
       </section>
 
       {/* Contact */}
-      <section data-testid="contact-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+      <section data-testid="contact-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-10">
         <div className="grid md:grid-cols-2 gap-10">
           <div>
             <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">Contact Us</div>
