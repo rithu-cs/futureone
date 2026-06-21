@@ -1,0 +1,44 @@
+{
+  "summary": "Full backend + frontend smoke test for FutureOne LMS. 19/19 pytest backend tests pass (auth, courses, payment mock, enrollment, progress, certificate PDF, admin CRUD, coupons, announcements). Frontend pages load, admin can log in, /admin and /dashboard render with live data. Fixed one server bug found during testing: /api/auth/register was returning 500 due to leaking Mongo _id ObjectId into the response.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/auth/register", "issue": "Was returning 500 due to leaked Mongo _id ObjectId in response. FIXED in /app/backend/server.py (excluded _id like the login endpoint does)."},
+      {"endpoint": "general", "issue": "CORS middleware sets allow_credentials=False with allow_origins=['*']; httpOnly auth cookies will not be sent cross-origin from the frontend. Bearer tokens stored in localStorage do work (used by frontend), but the cookie-based auth path is effectively dead. Recommend setting explicit origins + allow_credentials=True if cookie auth is intended."},
+      {"endpoint": "/api/auth/login + register", "issue": "No brute-force lockout / rate limiting; playbook expects 5-fail lockout. Not implemented."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Login page", "issues": ["Email/Mobile input lacks data-testid (e.g. login-identifier); only generic placeholders. Add data-testid to all interactive elements per playbook."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_lms_e2e.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Decide on auth strategy: either tighten CORS (explicit origins + allow_credentials=True) for httpOnly cookie auth, or document Bearer-only auth and remove cookie-setting code.",
+    "Add brute-force lockout (5 failed attempts) on /api/auth/login per security playbook.",
+    "Add data-testid attributes to login/register form inputs and submit buttons for robust UI automation.",
+    "(Optional) Replace placeholder Razorpay keys before going live; PAYMENT_MOCK_MODE=true is correctly active for now."
+  ],
+  "critical_code_review_comments": [
+    "server.py is 790 lines in a single file; consider splitting into routers (auth, courses, payments, admin) once it grows further.",
+    "Several admin endpoints (e.g. POST /admin/courses, /admin/courses/{id}/lessons) return the raw mongo insert dict; insert_one mutates and adds _id. They do pop('_id', None) AFTER the insert which works, but doing exclusion in projection or response_model would be safer.",
+    "verify_payment in mock mode accepts any payload including a forged order_id belonging to the same user. For mock that is fine; ensure real-mode signature path is exercised before launch.",
+    "Email sending via Resend is best-effort but iterates all students synchronously inside the request; move to background task for large user bases."
+  ],
+  "updated_files": [
+    "/app/backend/server.py (register endpoint _id exclusion)",
+    "/app/backend/tests/test_lms_e2e.py (new pytest suite)"
+  ],
+  "success_rate": {"backend": "100% (19/19)", "frontend": "100% smoke (all public routes load, admin login + admin console + dashboard render correctly)"},
+  "test_credentials": "Admin rithucs10@gmail.com / Rithu@321 (super_admin). Test student is created dynamically per pytest run with random suffix.",
+  "seed_data_creation": "Pytest creates: 1 student (student_<rand>@test.com / Test@1234), 1 enrollment in Trading Mastery (via mock payment), 1 certificate, 1 extra admin course 'Test Course' with 1 lesson, 1 coupon TEST<RAND>, 1 global announcement. These persist in mongo (futureone_lms).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend single-file at /app/backend/server.py. All endpoints under /api. Run: pytest /app/backend/tests/test_lms_e2e.py -v. Payment is mocked (PAYMENT_MOCK_MODE=true) so /payments/verify just needs {order_id} after create-order. To test certificate flow, POST /api/me/progress with watch_percent>=80 for every lesson_id of the course; the last completion auto-issues the cert. Note seed leaves residual TEST_ data across runs; new run uses fresh uuid suffix so unique constraints don't collide."
+}
