@@ -1,0 +1,148 @@
+{
+  "theme": "Dark Mode First - High-Contrast Technical Luxury",
+  "brand": {
+    "name": "FutureOne",
+    "tagline": "Do for Future",
+    "vibe": "Coursera meets Linear/Cred. Modern, professional, authoritative, elite, high-contrast, fintech/edtech hybrid."
+  },
+  "typography": {
+    "headings": {
+      "family": "Outfit",
+      "weights": ["400", "600", "800"],
+      "description": "Used for all headings to provide a strong, modern, geometric feel similar to high-end tech platforms.",
+      "import_url": "https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap"
+    },
+    "body": {
+      "family": "Manrope",
+      "weights": ["400", "500", "600"],
+      "description": "Highly legible geometric body font that pairs perfectly with Outfit.",
+      "import_url": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-tight font-extrabold",
+      "h2": "text-3xl md:text-4xl tracking-tight leading-tight font-bold",
+      "h3": "text-xl md:text-2xl font-semibold tracking-tight",
+      "h4": "text-lg sm:text-xl font-semibold",
+      "body_large": "text-lg leading-relaxed",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm tracking-wide text-muted-foreground",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em]"
+    }
+  },
+  "colors": {
+    "dark_mode": {
+      "background": "#050B14",
+      "surface": "#0A1321",
+      "surface_elevated": "#111C2E",
+      "primary": "#2563EB",
+      "primary_glow": "rgba(37, 99, 235, 0.4)",
+      "secondary": "#60A5FA",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#94A3B8",
+      "border": "#1E293B",
+      "accent_success": "#10B981",
+      "accent_warning": "#F59E0B",
+      "accent_error": "#EF4444"
+    },
+    "light_mode": {
+      "background": "#FAFAFA",
+      "surface": "#FFFFFF",
+      "surface_elevated": "#F4F4F5",
+      "primary": "#1D4ED8",
+      "secondary": "#3B82F6",
+      "text_primary": "#0F172A",
+      "text_secondary": "#475569",
+      "border": "#E2E8F0",
+      "accent_success": "#059669",
+      "accent_warning": "#D97706",
+      "accent_error": "#DC2626"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-white hover:bg-blue-600 shadow-[0_0_15px_rgba(37,99,235,0.4)] transition-all duration-300 rounded-lg px-6 py-3 font-semibold disabled:opacity-50 disabled:cursor-not-allowed",
+      "secondary": "bg-surface_elevated text-text_primary border border-border hover:bg-border transition-all duration-300 rounded-lg px-6 py-3 font-semibold",
+      "ghost": "bg-transparent text-text_secondary hover:text-text_primary hover:bg-surface_elevated transition-all duration-300 rounded-lg px-6 py-3",
+      "rules": "Only use primary blue for actual call-to-actions. Do not overuse."
+    },
+    "cards": {
+      "default": "bg-surface border border-border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300",
+      "interactive": "bg-surface border border-border rounded-xl p-6 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_8px_30px_rgba(37,99,235,0.1)] transition-all duration-300 cursor-pointer group",
+      "glass": "backdrop-blur-xl bg-surface/60 border border-white/10 rounded-xl p-6",
+      "rules": "Avoid generic cards on marketing pages; use glass or raw grid layouts. Dashboard uses tight, flat cards."
+    },
+    "inputs": {
+      "default": "bg-surface border border-border rounded-lg px-4 py-3 text-text_primary focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all duration-200 w-full"
+    },
+    "navigation": {
+      "header": "fixed top-0 w-full z-50 backdrop-blur-xl bg-background/80 border-b border-border h-20 flex items-center px-6 lg:px-12",
+      "sidebar": "w-64 bg-surface border-r border-border h-screen flex flex-col pt-6 hidden md:flex",
+      "mobile_nav": "md:hidden absolute top-20 left-0 w-full bg-background border-b border-border p-4 flex flex-col gap-4"
+    }
+  },
+  "layouts": {
+    "marketing_pages": "Use pure HTML/Tailwind for structural flexibility. Implement Generous Spacing (p-8 to p-24). Avoid Shadcn standard sections to allow for asymmetrical bento grids and heavy overlapping elements. Use `lenis` for smooth scrolling. Hero section should utilize high-impact text overlay with gradient text for the brand name.",
+    "dashboard_apps": "Use Shadcn components heavily customized to match the brand. Implement 'Control Room' grid (grid-cols-1 md:grid-cols-4, dense gaps, strictly aligned heights). Use subtle borders with 8px radius. Maximize screen real estate.",
+    "spacing_scale": {
+      "section_gap": "gap-24 md:gap-32",
+      "item_gap": "gap-6 md:gap-8",
+      "container_padding": "px-6 md:px-12 lg:px-24 mx-auto max-w-7xl"
+    }
+  },
+  "motion": {
+    "hover_states": "All interactive elements must lift slightly (-translate-y-1) and gain subtle border/glow illumination. Text must brighten.",
+    "page_transitions": "Framer Motion staggered fades for grid items. Hero elements slide up with slight opacity fade.",
+    "micro_interactions": "Accordions, dropdowns, and modals should use clean, fast transitions (duration-200 ease-out) for a snappy, high-quality feel."
+  },
+  "media": {
+    "rules": "Never use placeholders. Use provided image URLs. Ensure all background images have a max overlay opacity of bg-black/50 to let the texture bleed through. Add `object-cover` and rounded classes appropriately.",
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwbGVhcm5pbmclMjBsYXB0b3AlMjBkYXJrJTIwbW9kZXJufGVufDB8fHx8MTc4MjA1MTAwMXww&ixlib=rb-4.1.0&q=85",
+        "category": "hero_background",
+        "description": "Dark aesthetic laptop learning - perfect for the main hero section of the landing page. Must use overlay (bg-black/50)."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1724405143873-cdaa5cac918e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGJsdWUlMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc4MjA1MTAwMXww&ixlib=rb-4.1.0&q=85",
+        "category": "course_thumbnail_ai",
+        "description": "Abstract blue technology - use as thumbnail for AI Full Stack Development course."
+      },
+      {
+        "url": "https://images.pexels.com/photos/10653941/pexels-photo-10653941.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "course_thumbnail_trading",
+        "description": "Dynamic abstract blue light streaks - use as thumbnail for Trading Mastery course."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGJsdWUlMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc4MjA1MTAwMXww&ixlib=rb-4.1.0&q=85",
+        "category": "course_thumbnail_marketing",
+        "description": "Blue background with lines and dots - use as thumbnail for Digital Marketing Mastery course."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1506863530036-1efeddceb993?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHBob3RvfGVufDB8fHx8MTc4MjA1MTAwMXww&ixlib=rb-4.1.0&q=85",
+        "category": "testimonial_avatar_1",
+        "description": "Professional portrait for student/user testimonial."
+      },
+      {
+        "url": "https://images.pexels.com/photos/14585727/pexels-photo-14585727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "testimonial_avatar_2",
+        "description": "Professional portrait for student/user testimonial."
+      },
+      {
+        "url": "https://images.pexels.com/photos/24374988/pexels-photo-24374988.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "trainer_avatar",
+        "description": "Professional portrait for Trainer/Instructor profile."
+      }
+    ]
+  },
+  "pages": {
+    "homepage": "Hero with dark background, bold Outfit typography, glowing primary CTA. 'Featured Courses' in a bento-style grid using glassmorphism cards. 'Testimonials' with muted text and bright avatars. Floating WhatsApp button fixed bottom-right (`fixed bottom-6 right-6 z-50`).",
+    "course_catalog": "Clean grid (grid-cols-1 md:grid-cols-2 lg:grid-cols-3). Search and filter sidebar. Each course card shows price (₹999), 15/20 videos badge, PDF notes included tag, and 'Enroll Now' CTA.",
+    "course_detail": "Split layout: 2/3 left for video preview, title, description, curriculum accordion. 1/3 right sticky column for pricing, 'Buy Now' Razorpay CTA, PDF notes highlight, Certificate mention.",
+    "student_dashboard": "Sidebar navigation. 'My Courses' as primary view with horizontal progress bars. 'Certificates' tab showing downloadable PDFs. 'Payment History' table.",
+    "course_player": "Full-width application layout. Left/Right sidebar for lesson list (with lock icons for < 80% watch rule). Main area for Video Player. Below video: PDF download link, Next Lesson button.",
+    "admin_panel": "Dense data dashboard. Metric cards for revenue/students. Data tables (Shadcn) for CRUD operations. Tabs for Courses, Lessons, Users, Coupons.",
+    "certificate_page": "High-contrast printable view. Prominent logo, Student Name in serif/elegant font, Course Name, unique ID, and Founder signature (use a handwritten font or clean script for signature)."
+  },
+  "testing": "All interactive elements (buttons, inputs, tabs) MUST include a 'data-testid' attribute (e.g., data-testid='login-submit-button').",
+  "icons": "Use 'lucide-react' for all icons."
+}
