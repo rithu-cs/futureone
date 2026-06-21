@@ -38,12 +38,12 @@ const steps = [
 ];
 
 const faqs = [
-  { q: "How do I access courses?", a: "After payment, the course unlocks instantly in your student dashboard under 'My Courses'. Log in any time on any device." },
-  { q: "Do I receive certificates?", a: "Yes — every course issues a verifiable PDF certificate the moment you complete all lessons. It includes your name, course, date, unique ID and founder signature." },
-  { q: "Can I learn from mobile?", a: "Absolutely. The entire platform is fully responsive and works beautifully on mobile, tablet and desktop browsers." },
-  { q: "Is lifetime access included?", a: "Yes. One payment, lifetime access. No recurring subscription, no expiry on enrolled courses." },
-  { q: "Can I download notes?", a: "Yes. Every lesson includes a downloadable PDF notes file you can keep on your device forever." },
-  { q: "How do payments work?", a: "We use Razorpay for secure UPI, cards, netbanking and wallets. Your course unlocks the moment payment succeeds." },
+  { q: "How do I enroll?", a: "Create an account, pick the course you want, click Enroll Now and pay securely via Razorpay. Course access is granted instantly." },
+  { q: "Will I receive a certificate?", a: "Yes — a verifiable PDF certificate is auto-issued the moment you complete all lessons. Includes your name, course, date, unique ID and founder signature." },
+  { q: "Do you provide placement assistance?", a: "Yes. Every learner gets resume building, LinkedIn optimization, mock interviews, internship referrals and dedicated placement support." },
+  { q: "Are classes live or recorded?", a: "Courses are pre-recorded HD video lessons you can watch anytime. Live mentorship sessions and Q&A are scheduled monthly." },
+  { q: "What are the eligibility requirements?", a: "Anyone above 16 with a basic interest in the subject. No prior experience required for foundational courses." },
+  { q: "How long is each course?", a: "Most courses run 4-8 weeks at a self-paced 4-6 hours per week. You have lifetime access so you can finish at your own speed." },
 ];
 
 function Counter({ end, suffix = "", label }) {
@@ -88,10 +88,14 @@ export default function Home() {
   return (
     <PublicLayout>
       {/* Hero */}
-      <section data-testid="hero-section" className="relative overflow-hidden bg-gradient-to-b from-blue-50/60 via-background to-background dark:from-blue-950/30">
-        <div className="absolute inset-0 -z-10 grid-pattern opacity-40"/>
-        <div className="absolute top-20 right-1/4 -z-10 w-96 h-96 bg-blue-400/20 dark:bg-blue-500/15 rounded-full blur-3xl"/>
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-24 md:py-32">
+      <section data-testid="hero-section" className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-sky-50 dark:from-blue-950/40 dark:via-background dark:to-slate-900">
+        <div className="absolute inset-0 -z-10 grid-pattern opacity-30"/>
+        <div className="absolute top-10 right-1/4 -z-10 w-[28rem] h-[28rem] bg-blue-400/30 dark:bg-blue-500/20 rounded-full blur-3xl animate-pulse"/>
+        <div className="absolute bottom-10 left-1/4 -z-10 w-72 h-72 bg-sky-300/30 dark:bg-sky-500/15 rounded-full blur-3xl animate-pulse" style={{animationDelay:'1.5s'}}/>
+        <div className="absolute inset-0 -z-10 opacity-40 dark:opacity-30" style={{
+          backgroundImage: 'radial-gradient(circle at 20% 30%, rgba(59,130,246,0.15) 0, transparent 40%), radial-gradient(circle at 80% 70%, rgba(14,165,233,0.15) 0, transparent 40%)'
+        }}/>
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-12 md:py-20 lg:py-24">
           <Badge variant="outline" className="mb-6 border-blue-500/30 bg-blue-500/5 text-blue-600 dark:text-blue-400" data-testid="hero-badge">
             <Sparkles className="h-3 w-3 mr-1.5" /> India's modern learning platform
           </Badge>
@@ -113,10 +117,10 @@ export default function Home() {
       {/* Stats */}
       <section data-testid="stats-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          <Counter end={10000} suffix="+" label="Learning Hours"/>
-          <Counter end={10} suffix="+" label="Professional Courses"/>
-          <Counter end={100} suffix="+" label="Learning Resources"/>
-          <Counter end={100} suffix="%" label="Online Learning"/>
+          <Counter end={10000} suffix="+" label="Students"/>
+          <Counter end={25} suffix="+" label="Industry Courses"/>
+          <Counter end={500} suffix="+" label="Placement Opportunities"/>
+          <Counter end={95} suffix="%" label="Student Satisfaction"/>
         </div>
       </section>
 
@@ -125,7 +129,7 @@ export default function Home() {
         <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">About FutureOne</div>
         <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight mb-6">Building Skills That Matter</h2>
         <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-          FutureOne is a modern online learning platform designed to help students and professionals gain practical skills through structured, industry-focused learning programs.
+          FutureOne is a career-focused learning platform helping students gain industry-ready skills in Trading, Digital Marketing, AI, Data Science, Business Analytics, and Full Stack Development. Our mission is to bridge the gap between education and industry.
         </p>
       </section>
 
@@ -228,6 +232,36 @@ export default function Home() {
               </div>
             </Card>
           ))}
+        </div>
+      </section>
+
+      {/* Placement & Career Support */}
+      <section data-testid="placement-section" className="bg-gradient-to-br from-blue-600 to-sky-500 dark:from-blue-700 dark:to-sky-700 py-20 text-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="text-center mb-12">
+            <div className="text-xs uppercase tracking-[0.25em] text-blue-100 mb-3">Career Support</div>
+            <h2 className="font-display text-3xl md:text-5xl font-bold">Placement & Career Support</h2>
+            <p className="mt-3 text-blue-50 max-w-2xl mx-auto">Beyond learning — we help you land the role.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {["Resume Building","LinkedIn Optimization","Mock Interviews","Internship Support","Placement Assistance","Career Counseling"].map((t) => (
+              <div key={t} className="rounded-xl p-5 bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 transition-colors">
+                <CheckCircle2 className="h-6 w-6 mb-2"/>
+                <div className="font-semibold">{t}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA before footer */}
+      <section data-testid="cta-section" className="max-w-5xl mx-auto px-6 py-20 text-center">
+        <h2 className="font-display text-3xl md:text-5xl font-extrabold mb-4">Ready to Build Your Future?</h2>
+        <p className="text-muted-foreground mb-8">Join thousands of learners advancing their careers with FutureOne.</p>
+        <div className="flex flex-wrap gap-3 justify-center">
+          <Link to="/courses"><Button size="lg" className="glow-primary">Enroll Now</Button></Link>
+          <a href="https://wa.me/919999999999" target="_blank" rel="noreferrer"><Button size="lg" variant="outline">WhatsApp Us</Button></a>
+          <Link to="/contact"><Button size="lg" variant="outline">Book Free Consultation</Button></Link>
         </div>
       </section>
 
