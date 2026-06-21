@@ -66,9 +66,9 @@ function Counter({ end, suffix = "", label }) {
     return () => io.disconnect();
   }, [end]);
   return (
-    <Card ref={ref} className="p-8 text-center hover:shadow-lg transition-shadow">
-      <div className="font-display text-4xl md:text-5xl font-extrabold text-gradient">{n.toLocaleString()}{suffix}</div>
-      <div className="text-sm text-muted-foreground mt-2 font-medium">{label}</div>
+    <Card ref={ref} className="p-4 md:p-8 text-center hover:shadow-lg transition-shadow min-w-0">
+      <div className="font-display text-2xl sm:text-3xl md:text-5xl font-extrabold text-gradient leading-tight break-words">{n.toLocaleString()}{suffix}</div>
+      <div className="text-[11px] sm:text-xs md:text-sm text-muted-foreground mt-1 md:mt-2 font-medium leading-tight">{label}</div>
     </Card>
   );
 }
@@ -133,7 +133,7 @@ export default function Home() {
 
       {/* Stats */}
       <section data-testid="stats-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
           <Counter end={10000} suffix="+" label="Students"/>
           <Counter end={25} suffix="+" label="Industry Courses"/>
           <Counter end={500} suffix="+" label="Placement Opportunities"/>
