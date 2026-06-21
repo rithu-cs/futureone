@@ -135,13 +135,3 @@ export default function Navbar() {
     </header>
   );
 }
-"/login"); }}>Login</Button>
-                <Button className="flex-1" onClick={() => { setOpen(false); navigate("/register"); }}>Register</Button>
-              </>
-            )}
-          </div>
-        </div>
-      )}
-    </header>
-  );
-}
