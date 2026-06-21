@@ -87,9 +87,14 @@ export default function Navbar() {
 
         {/* Desktop right cluster */}
         <div className="hidden md:flex items-center gap-2 flex-shrink-0">
-          <Button variant="ghost" size="icon" onClick={toggle} data-testid="theme-toggle-btn" aria-label="Toggle theme">
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </Button>
+          <button
+            onClick={toggle}
+            data-testid="theme-toggle-btn"
+            aria-label="Toggle theme"
+            className="h-10 w-10 rounded-full border border-border bg-background/60 flex items-center justify-center hover:bg-blue-50 dark:hover:bg-blue-500/10 transition-all hover:-translate-y-0.5"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4 text-blue-400" /> : <Moon className="h-4 w-4 text-blue-600" />}
+          </button>
           {user ? (
             <Button variant="ghost" onClick={async () => { await logout(); navigate("/"); }} data-testid="nav-logout-btn">Logout</Button>
           ) : (
@@ -121,6 +126,16 @@ export default function Navbar() {
             ) : (
               <>
                 <Button className="flex-1" variant="ghost" onClick={() => { setOpen(false); navigate("/login"); }}>Login</Button>
+                <Button className="flex-1" onClick={() => { setOpen(false); navigate("/register"); }}>Register</Button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+"/login"); }}>Login</Button>
                 <Button className="flex-1" onClick={() => { setOpen(false); navigate("/register"); }}>Register</Button>
               </>
             )}

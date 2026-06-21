@@ -9,6 +9,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.classList.remove("dark", "light");
     document.documentElement.classList.add(theme);
+    document.documentElement.style.colorScheme = theme;
     localStorage.setItem("fo_theme", theme);
   }, [theme]);
 
