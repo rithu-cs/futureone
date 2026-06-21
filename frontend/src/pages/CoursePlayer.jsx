@@ -63,7 +63,7 @@ export default function CoursePlayer() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-28 max-w-7xl mx-auto px-4 lg:px-8 grid lg:grid-cols-[1fr_360px] gap-6 pb-20">
+      <main className="pt-24 md:pt-32 max-w-7xl mx-auto px-4 lg:px-8 grid lg:grid-cols-[1fr_360px] gap-6 pb-20">
         <div>
           <Button variant="ghost" size="sm" onClick={() => navigate("/dashboard")} className="mb-3" data-testid="back-to-dashboard">← Dashboard</Button>
           <Badge variant="outline" className="border-blue-500/30 text-blue-400">{course.category}</Badge>
