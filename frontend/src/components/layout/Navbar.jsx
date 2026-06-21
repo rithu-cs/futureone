@@ -22,15 +22,16 @@ export default function Navbar() {
 
   return (
     <header data-testid="main-navbar" className="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-background/70 border-b border-border">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-24 md:h-28 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group" data-testid="brand-logo-link">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-28 md:h-32 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-3 group" data-testid="brand-logo-link">
           <img
             src={theme === "dark"
               ? "https://customer-assets.emergentagent.com/job_edtech-nexus/artifacts/uxmbi1jc_545017A3-2125-4356-BA4A-817CEC77F462.PNG"
               : "https://customer-assets.emergentagent.com/job_edtech-nexus/artifacts/o9tgb3pq_0B56CCB9-E072-4C42-8712-ED85EAAFE638.PNG"}
             alt="FutureOne"
-            className="h-14 md:h-16 w-auto object-contain"
+            className="h-20 md:h-24 w-auto object-contain"
           />
+          <span className="hidden sm:block text-[11px] md:text-xs tracking-[0.18em] uppercase font-semibold text-muted-foreground border-l border-border pl-3">Build Skills.<br/>Build Careers.</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
@@ -40,8 +41,10 @@ export default function Navbar() {
               to={l.to}
               data-testid={`nav-${l.label.toLowerCase()}`}
               className={({ isActive }) =>
-                `px-4 py-2 text-sm rounded-md transition-colors ${
-                  isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                `relative px-4 py-2 text-base font-semibold rounded-md transition-colors ${
+                  isActive
+                    ? "text-blue-600 dark:text-blue-400 after:absolute after:bottom-0 after:left-4 after:right-4 after:h-0.5 after:bg-blue-600 after:rounded-full"
+                    : "text-foreground/80 hover:text-blue-600 dark:hover:text-blue-400 hover:-translate-y-0.5"
                 }`
               }
             >

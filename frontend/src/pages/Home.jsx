@@ -95,21 +95,38 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 opacity-40 dark:opacity-30" style={{
           backgroundImage: 'radial-gradient(circle at 20% 30%, rgba(59,130,246,0.15) 0, transparent 40%), radial-gradient(circle at 80% 70%, rgba(14,165,233,0.15) 0, transparent 40%)'
         }}/>
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-12 md:py-20 lg:py-24">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-12 md:py-20 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
           <Badge variant="outline" className="mb-6 border-blue-500/30 bg-blue-500/5 text-blue-600 dark:text-blue-400" data-testid="hero-badge">
-            <Sparkles className="h-3 w-3 mr-1.5" /> India's modern learning platform
+            <Sparkles className="h-3 w-3 mr-1.5" /> India's career-focused learning platform
           </Badge>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] max-w-4xl">
-            Learn Skills That<br /><span className="text-gradient">Build Your Future</span>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">
+            Build Skills.<br/>Build Careers.<br/><span className="text-gradient">Build Your Future.</span>
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mt-6 leading-relaxed">
-            Master Trading, Digital Marketing and AI Full Stack Development through practical and industry-focused learning.
+          <p className="text-lg md:text-xl text-muted-foreground mt-6 leading-relaxed">
+            Master AI, Data Science, Digital Marketing, Trading, Business Analytics, and Full Stack Development through practical industry-focused training.
           </p>
           <div className="flex flex-wrap gap-3 mt-8">
             <Link to="/courses"><Button size="lg" data-testid="hero-cta-courses" className="glow-primary">
               Explore Courses <ArrowRight className="ml-2 h-4 w-4" />
             </Button></Link>
-            <Link to="/register"><Button size="lg" variant="outline" data-testid="hero-cta-register">Get Started</Button></Link>
+            <Link to="/contact"><Button size="lg" variant="outline" data-testid="hero-cta-consult">Book Free Career Consultation</Button></Link>
+            <a href="#" data-testid="hero-cta-brochure"><Button size="lg" variant="ghost" className="border border-border">Download Brochure</Button></a>
+          </div>
+          </div>
+          <div className="relative hidden lg:block">
+            <div className="absolute -inset-8 bg-gradient-to-br from-blue-400/30 to-sky-300/30 dark:from-blue-500/20 dark:to-sky-500/20 rounded-[3rem] blur-3xl"/>
+            <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwbGVhcm5pbmclMjBsYXB0b3AlMjBkYXJrJTIwbW9kZXJufGVufDB8fHx8MTc4MjA1MTAwMXww&ixlib=rb-4.1.0&q=85"
+              alt="Students learning"
+              className="relative rounded-3xl shadow-2xl shadow-blue-500/30 w-full h-[480px] object-cover border-4 border-white dark:border-blue-900/40"/>
+            <div className="absolute -bottom-6 -left-6 bg-white dark:bg-card rounded-2xl shadow-2xl border border-border p-4 flex items-center gap-3">
+              <div className="h-12 w-12 rounded-xl bg-emerald-100 dark:bg-emerald-500/20 flex items-center justify-center"><Award className="h-6 w-6 text-emerald-600"/></div>
+              <div><div className="font-bold text-sm">500+ Placements</div><div className="text-xs text-muted-foreground">across India</div></div>
+            </div>
+            <div className="absolute -top-6 -right-6 bg-white dark:bg-card rounded-2xl shadow-2xl border border-border p-4 flex items-center gap-3">
+              <div className="h-12 w-12 rounded-xl bg-blue-100 dark:bg-blue-500/20 flex items-center justify-center"><Sparkles className="h-6 w-6 text-blue-600"/></div>
+              <div><div className="font-bold text-sm">10,000+ Learners</div><div className="text-xs text-muted-foreground">already enrolled</div></div>
+            </div>
           </div>
         </div>
       </section>
