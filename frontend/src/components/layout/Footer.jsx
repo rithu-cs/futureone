@@ -7,8 +7,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 grid grid-cols-1 md:grid-cols-4 gap-10">
         <div className="md:col-span-2">
           <Link to="/" className="flex items-center gap-2 mb-4">
-            <img src="https://customer-assets.emergentagent.com/job_edtech-nexus/artifacts/o9tgb3pq_0B56CCB9-E072-4C42-8712-ED85EAAFE638.PNG" alt="FutureOne" className="h-10 w-auto dark:hidden"/>
-            <img src="https://customer-assets.emergentagent.com/job_edtech-nexus/artifacts/uxmbi1jc_545017A3-2125-4356-BA4A-817CEC77F462.PNG" alt="FutureOne" className="h-10 w-auto hidden dark:block"/>
+            <img src="https://customer-assets.emergentagent.com/job_edtech-nexus/artifacts/o9tgb3pq_0B56CCB9-E072-4C42-8712-ED85EAAFE638.PNG" alt="FutureOne" className="h-16 w-auto dark:hidden"/>
+            <img src="https://customer-assets.emergentagent.com/job_edtech-nexus/artifacts/uxmbi1jc_545017A3-2125-4356-BA4A-817CEC77F462.PNG" alt="FutureOne" className="h-16 w-auto hidden dark:block"/>
           </Link>
           <p className="text-sm text-muted-foreground max-w-md leading-relaxed mb-4">
             India's modern learning platform for ambitious learners. Master trading, marketing and AI engineering with curated, project-based courses.

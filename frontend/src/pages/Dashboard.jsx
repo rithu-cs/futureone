@@ -52,7 +52,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-28 pb-20 max-w-7xl mx-auto px-6 lg:px-12">
+      <main className="pt-32 pb-20 max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
           <div>
             <div className="text-xs uppercase tracking-[0.25em] text-blue-400 mb-2">Dashboard</div>

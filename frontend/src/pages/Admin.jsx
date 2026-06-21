@@ -40,7 +40,7 @@ export default function Admin() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar/>
-      <main className="pt-28 pb-16 max-w-7xl mx-auto px-6 lg:px-12">
+      <main className="pt-32 pb-16 max-w-7xl mx-auto px-6 lg:px-12">
         <div className="text-xs uppercase tracking-[0.25em] text-blue-400 mb-2">Admin Console</div>
         <h1 className="font-display text-3xl md:text-4xl font-extrabold mb-2">Welcome, {user?.full_name}</h1>
         <p className="text-muted-foreground mb-8 capitalize">{user?.role?.replace("_", " ")}</p>
