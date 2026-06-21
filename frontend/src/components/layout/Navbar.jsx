@@ -22,14 +22,14 @@ export default function Navbar() {
 
   return (
     <header data-testid="main-navbar" className="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-background/70 border-b border-border">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-28 md:h-32 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-36 md:h-44 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group" data-testid="brand-logo-link">
           <img
             src={theme === "dark"
               ? "https://customer-assets.emergentagent.com/job_edtech-nexus/artifacts/uxmbi1jc_545017A3-2125-4356-BA4A-817CEC77F462.PNG"
               : "https://customer-assets.emergentagent.com/job_edtech-nexus/artifacts/o9tgb3pq_0B56CCB9-E072-4C42-8712-ED85EAAFE638.PNG"}
             alt="FutureOne"
-            className="h-20 md:h-24 w-auto object-contain"
+            className="h-28 md:h-36 w-auto object-contain"
           />
           <span className="hidden sm:block text-[11px] md:text-xs tracking-[0.18em] uppercase font-semibold text-muted-foreground border-l border-border pl-3">Build Skills.<br/>Build Careers.</span>
         </Link>

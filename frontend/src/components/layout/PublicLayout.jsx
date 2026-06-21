@@ -6,7 +6,7 @@ export default function PublicLayout({ children }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="pt-28 md:pt-32">{children}</main>
+      <main className="pt-36 md:pt-44">{children}</main>
       <Footer />
       <WhatsAppFab />
     </div>
