@@ -4,7 +4,7 @@ const ThemeContext = createContext({ theme: "dark", toggle: () => {} });
 export const useTheme = () => useContext(ThemeContext);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => localStorage.getItem("fo_theme") || "dark");
+  const [theme, setTheme] = useState(() => localStorage.getItem("fo_theme") || "light");
 
   useEffect(() => {
     document.documentElement.classList.remove("dark", "light");

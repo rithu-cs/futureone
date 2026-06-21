@@ -22,7 +22,7 @@ export default function App() {
     <ThemeProvider>
       <AuthProvider>
         <BrowserRouter>
-          <Toaster position="top-right" richColors theme="dark"/>
+          <Toaster position="top-right" richColors theme="light"/>
           <Routes>
             <Route path="/" element={<Home/>}/>
             <Route path="/courses" element={<Courses/>}/>

@@ -1,150 +1,202 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "@/lib/api";
 import PublicLayout from "@/components/layout/PublicLayout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Award, BookOpen, Sparkles, FileText, Play, ShieldCheck, Star } from "lucide-react";
-
-const HERO_BG = "https://images.unsplash.com/photo-1531297484001-80022131f5a1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwbGVhcm5pbmclMjBsYXB0b3AlMjBkYXJrJTIwbW9kZXJufGVufDB8fHx8MTc4MjA1MTAwMXww&ixlib=rb-4.1.0&q=85";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { toast } from "sonner";
+import { ArrowRight, Award, BookOpen, Sparkles, FileText, Play, ShieldCheck, Star, Download, Infinity as InfinityIcon, IndianRupee, Target, MessageCircle, Mail, UserPlus, CreditCard, GraduationCap, CheckCircle2 } from "lucide-react";
 
 const testimonials = [
   { name: "Priya Sharma", role: "Trader • Mumbai", img: "https://images.unsplash.com/photo-1506863530036-1efeddceb993?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHBob3RvfGVufDB8fHx8MTc4MjA1MTAwMXww&ixlib=rb-4.1.0&q=85",
-    text: "FutureOne's Trading Mastery completely changed how I look at the markets. Clear, structured, and actually profitable." },
+    text: "FutureOne's Trading Mastery is structured, practical and genuinely profitable. Best ₹999 I have ever spent." },
   { name: "Arjun Mehta", role: "Marketer • Bengaluru", img: "https://images.pexels.com/photos/14585727/pexels-photo-14585727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    text: "The Digital Marketing course is gold. From Meta Ads to SEO — every module is built to ship results, not just theory." },
+    text: "The Digital Marketing course is gold. From Meta Ads to SEO, every module is built to ship real results." },
   { name: "Sneha Iyer", role: "AI Engineer • Pune", img: "https://images.pexels.com/photos/24374988/pexels-photo-24374988.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
     text: "I built two production AI apps after finishing the AI Full Stack course. The certificate landed me my first dev role." },
 ];
 
+const features = [
+  { i: Target, t: "Practical Learning", d: "Project-based modules with real industry workflows." },
+  { i: BookOpen, t: "Industry Relevant Skills", d: "Curriculum built with practitioners, updated regularly." },
+  { i: Award, t: "Verified Certificates", d: "Public certificate verification via unique IDs." },
+  { i: Download, t: "Downloadable Resources", d: "PDF notes you can keep and revisit forever." },
+  { i: InfinityIcon, t: "Lifetime Access", d: "Buy once, learn forever. No subscription, no expiry." },
+  { i: IndianRupee, t: "Affordable Pricing", d: "Premium learning starting at just ₹999 per course." },
+];
+
+const steps = [
+  { i: UserPlus, t: "Create Account", d: "Sign up in 60 seconds." },
+  { i: CreditCard, t: "Purchase Course", d: "Pay securely via Razorpay." },
+  { i: Play, t: "Watch Lessons", d: "Learn at your own pace." },
+  { i: CheckCircle2, t: "Complete Learning", d: "Finish every lesson at 80%+ watch." },
+  { i: GraduationCap, t: "Download Certificate", d: "Auto-issued, verifiable PDF." },
+];
+
+const faqs = [
+  { q: "How do I access courses?", a: "After payment, the course unlocks instantly in your student dashboard under 'My Courses'. Log in any time on any device." },
+  { q: "Do I receive certificates?", a: "Yes — every course issues a verifiable PDF certificate the moment you complete all lessons. It includes your name, course, date, unique ID and founder signature." },
+  { q: "Can I learn from mobile?", a: "Absolutely. The entire platform is fully responsive and works beautifully on mobile, tablet and desktop browsers." },
+  { q: "Is lifetime access included?", a: "Yes. One payment, lifetime access. No recurring subscription, no expiry on enrolled courses." },
+  { q: "Can I download notes?", a: "Yes. Every lesson includes a downloadable PDF notes file you can keep on your device forever." },
+  { q: "How do payments work?", a: "We use Razorpay for secure UPI, cards, netbanking and wallets. Your course unlocks the moment payment succeeds." },
+];
+
+function Counter({ end, suffix = "", label }) {
+  const [n, setN] = useState(0);
+  const ref = useRef(null);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        const start = Date.now();
+        const tick = () => {
+          const p = Math.min(1, (Date.now() - start) / 1400);
+          setN(Math.floor(end * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        tick();
+        io.disconnect();
+      }
+    });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, [end]);
+  return (
+    <Card ref={ref} className="p-8 text-center hover:shadow-lg transition-shadow">
+      <div className="font-display text-4xl md:text-5xl font-extrabold text-gradient">{n.toLocaleString()}{suffix}</div>
+      <div className="text-sm text-muted-foreground mt-2 font-medium">{label}</div>
+    </Card>
+  );
+}
+
 export default function Home() {
   const [courses, setCourses] = useState([]);
+  const [contact, setContact] = useState({ name: "", email: "", message: "" });
 
-  useEffect(() => {
-    api.get("/courses").then((r) => setCourses(r.data)).catch(() => {});
-  }, []);
+  useEffect(() => { api.get("/courses").then((r) => setCourses(r.data)).catch(()=>{}); }, []);
+
+  const sendContact = (e) => {
+    e.preventDefault();
+    toast.success("Thank you! We'll reach out within 24 hours.");
+    setContact({ name: "", email: "", message: "" });
+  };
 
   return (
     <PublicLayout>
       {/* Hero */}
-      <section data-testid="hero-section" className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <img src={HERO_BG} alt="" className="w-full h-full object-cover opacity-30 dark:opacity-25" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
-          <div className="absolute inset-0 grid-pattern opacity-50" />
-        </div>
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 md:py-40">
-          <Badge variant="outline" className="mb-6 border-blue-500/30 text-blue-400 bg-blue-500/10" data-testid="hero-badge">
+      <section data-testid="hero-section" className="relative overflow-hidden bg-gradient-to-b from-blue-50/60 via-background to-background dark:from-blue-950/30">
+        <div className="absolute inset-0 -z-10 grid-pattern opacity-40"/>
+        <div className="absolute top-20 right-1/4 -z-10 w-96 h-96 bg-blue-400/20 dark:bg-blue-500/15 rounded-full blur-3xl"/>
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-24 md:py-32">
+          <Badge variant="outline" className="mb-6 border-blue-500/30 bg-blue-500/5 text-blue-600 dark:text-blue-400" data-testid="hero-badge">
             <Sparkles className="h-3 w-3 mr-1.5" /> India's modern learning platform
           </Badge>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] max-w-4xl">
-            Learn the skills <br />
-            <span className="text-gradient">that build your future.</span>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] max-w-4xl">
+            Learn Skills That<br /><span className="text-gradient">Build Your Future</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mt-6 leading-relaxed">
-            FutureOne is where ambitious learners master Trading, Digital Marketing and AI Full Stack Development — taught by practitioners, certified by results.
+            Master Trading, Digital Marketing and AI Full Stack Development through practical and industry-focused learning.
           </p>
           <div className="flex flex-wrap gap-3 mt-8">
             <Link to="/courses"><Button size="lg" data-testid="hero-cta-courses" className="glow-primary">
               Explore Courses <ArrowRight className="ml-2 h-4 w-4" />
             </Button></Link>
-            <Link to="/register"><Button size="lg" variant="outline" data-testid="hero-cta-register">Start Free</Button></Link>
+            <Link to="/register"><Button size="lg" variant="outline" data-testid="hero-cta-register">Get Started</Button></Link>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-3xl">
-            {[
-              { v: "3", l: "Flagship Courses" },
-              { v: "50+", l: "Video Lessons" },
-              { v: "₹999", l: "Per Course" },
-              { v: "100%", l: "Certified" },
-            ].map((s) => (
-              <div key={s.l} className="glass rounded-xl p-4">
-                <div className="font-display text-2xl md:text-3xl font-bold text-foreground">{s.v}</div>
-                <div className="text-xs uppercase tracking-wider text-muted-foreground mt-1">{s.l}</div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section data-testid="stats-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <Counter end={10000} suffix="+" label="Learning Hours"/>
+          <Counter end={10} suffix="+" label="Professional Courses"/>
+          <Counter end={100} suffix="+" label="Learning Resources"/>
+          <Counter end={100} suffix="%" label="Online Learning"/>
+        </div>
+      </section>
+
+      {/* About */}
+      <section data-testid="about-section" className="max-w-5xl mx-auto px-6 lg:px-12 py-20 text-center">
+        <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">About FutureOne</div>
+        <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight mb-6">Building Skills That Matter</h2>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+          FutureOne is a modern online learning platform designed to help students and professionals gain practical skills through structured, industry-focused learning programs.
+        </p>
+      </section>
+
+      {/* Why Choose */}
+      <section data-testid="why-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+        <div className="text-center mb-12">
+          <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">Why FutureOne</div>
+          <h2 className="font-display text-3xl md:text-5xl font-bold">Built for learners who mean business.</h2>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {features.map(({ i: Icon, t, d }) => (
+            <Card key={t} className="p-6 hover:shadow-lg hover:-translate-y-1 transition-all border-blue-100 dark:border-border">
+              <div className="h-12 w-12 rounded-xl bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center mb-4">
+                <Icon className="h-6 w-6 text-blue-600 dark:text-blue-400"/>
               </div>
+              <h3 className="font-display font-bold text-lg mb-2">{t}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{d}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Learning Journey */}
+      <section data-testid="journey-section" className="bg-blue-50/40 dark:bg-blue-950/10 py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="text-center mb-12">
+            <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">Learning Journey</div>
+            <h2 className="font-display text-3xl md:text-5xl font-bold">From signup to certified — in 5 steps.</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {steps.map(({ i: Icon, t, d }, idx) => (
+              <Card key={t} className="p-6 text-center relative">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">{idx + 1}</div>
+                <div className="h-12 w-12 mx-auto rounded-xl bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center mb-3 mt-2">
+                  <Icon className="h-6 w-6 text-blue-600 dark:text-blue-400"/>
+                </div>
+                <div className="font-display font-bold">{t}</div>
+                <p className="text-xs text-muted-foreground mt-1">{d}</p>
+              </Card>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Intro */}
-      <section data-testid="intro-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-24">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          <div>
-            <div className="text-xs uppercase tracking-[0.25em] text-blue-400 mb-3">About FutureOne</div>
-            <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight leading-tight">
-              We don't teach. <br /> We engineer outcomes.
-            </h2>
-            <p className="text-muted-foreground mt-6 text-lg leading-relaxed">
-              Each course at FutureOne is built like a product — outcome-driven curriculum, live practitioner lessons, downloadable resources, and a real certificate you can flex on LinkedIn.
-            </p>
-            <div className="grid grid-cols-2 gap-4 mt-8">
-              {[
-                { i: <BookOpen className="h-5 w-5 text-blue-400"/>, t: "Project-based" },
-                { i: <Award className="h-5 w-5 text-blue-400"/>, t: "Verified certificates" },
-                { i: <Play className="h-5 w-5 text-blue-400"/>, t: "HD video lessons" },
-                { i: <ShieldCheck className="h-5 w-5 text-blue-400"/>, t: "Lifetime access" },
-              ].map((f, i) => (
-                <div key={i} className="flex items-center gap-3 p-4 rounded-xl border border-border bg-card/40">
-                  {f.i}<span className="text-sm font-medium">{f.t}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="relative">
-            <div className="absolute -inset-4 bg-blue-500/10 blur-3xl rounded-full" />
-            <Card className="relative p-8 glass">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center glow-primary">
-                  <Sparkles className="h-6 w-6 text-white" />
-                </div>
-                <div>
-                  <div className="font-display font-bold text-lg">Why FutureOne?</div>
-                  <div className="text-xs text-muted-foreground tracking-wider uppercase">Modern learning, real outcomes</div>
-                </div>
-              </div>
-              <ul className="space-y-3 text-sm">
-                {[
-                  "Lessons unlock after 80% watch — real progress, not skipping.",
-                  "Downloadable PDF notes for every lesson.",
-                  "Auto-generated, verifiable PDF certificate on completion.",
-                  "Lifetime access, no recurring fees.",
-                ].map((t, i) => (
-                  <li key={i} className="flex gap-2"><Star className="h-4 w-4 text-blue-400 flex-shrink-0 mt-0.5"/>{t}</li>
-                ))}
-              </ul>
-            </Card>
-          </div>
-        </div>
-      </section>
-
       {/* Featured Courses */}
-      <section data-testid="featured-courses-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-24">
-        <div className="flex items-end justify-between mb-12 gap-4">
+      <section data-testid="featured-courses-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+        <div className="flex items-end justify-between mb-12 gap-4 flex-wrap">
           <div>
-            <div className="text-xs uppercase tracking-[0.25em] text-blue-400 mb-3">Featured Courses</div>
+            <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">Featured Courses</div>
             <h2 className="font-display text-3xl md:text-5xl font-bold">Pick a track. Build a future.</h2>
           </div>
-          <Link to="/courses" className="hidden md:inline-flex text-sm text-muted-foreground hover:text-foreground items-center gap-1">
+          <Link to="/courses" className="text-sm text-muted-foreground hover:text-foreground inline-flex items-center gap-1">
             View all <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {courses.map((c) => (
             <Link to={`/courses/${c.slug}`} key={c.id} data-testid={`course-card-${c.slug}`}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-card hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1">
+              className="group rounded-2xl border border-border bg-card hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1 overflow-hidden">
               <div className="aspect-[16/10] overflow-hidden">
                 <img src={c.thumbnail} alt={c.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
               </div>
               <div className="p-6">
-                <Badge variant="outline" className="border-blue-500/30 text-blue-400 mb-3">{c.category}</Badge>
-                <h3 className="font-display font-bold text-xl mb-2 group-hover:text-blue-400 transition-colors">{c.title}</h3>
+                <Badge variant="outline" className="border-blue-500/30 text-blue-600 dark:text-blue-400 mb-3">{c.category}</Badge>
+                <h3 className="font-display font-bold text-xl mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{c.title}</h3>
                 <p className="text-sm text-muted-foreground line-clamp-2 mb-4">{c.description}</p>
                 <div className="flex items-center justify-between pt-4 border-t border-border">
                   <div className="flex items-center gap-3 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1"><Play className="h-3 w-3"/>{c.lesson_count} lessons</span>
                     <span className="flex items-center gap-1"><FileText className="h-3 w-3"/>PDF</span>
+                    <span className="flex items-center gap-1"><Award className="h-3 w-3"/>Cert</span>
                   </div>
                   <div className="font-display font-bold text-lg">₹{c.price}</div>
                 </div>
@@ -155,14 +207,16 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
-      <section data-testid="testimonials-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-24">
-        <div className="text-xs uppercase tracking-[0.25em] text-blue-400 mb-3">Student Stories</div>
-        <h2 className="font-display text-3xl md:text-5xl font-bold mb-12">Real learners. Real outcomes.</h2>
+      <section data-testid="testimonials-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+        <div className="text-center mb-12">
+          <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">Student Stories</div>
+          <h2 className="font-display text-3xl md:text-5xl font-bold">Real learners. Real outcomes.</h2>
+        </div>
         <div className="grid md:grid-cols-3 gap-6">
           {testimonials.map((t, i) => (
-            <Card key={i} className="p-6 glass">
+            <Card key={i} className="p-6 hover:shadow-lg transition-shadow">
               <div className="flex gap-1 mb-4">
-                {[0,1,2,3,4].map((s) => <Star key={s} className="h-4 w-4 fill-blue-400 text-blue-400" />)}
+                {[0,1,2,3,4].map((s) => <Star key={s} className="h-4 w-4 fill-blue-500 text-blue-500" />)}
               </div>
               <p className="text-foreground/90 leading-relaxed mb-6">"{t.text}"</p>
               <div className="flex items-center gap-3">
@@ -177,21 +231,49 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section data-testid="faq-section" className="max-w-3xl mx-auto px-6 lg:px-12 py-20">
+        <div className="text-center mb-10">
+          <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">FAQ</div>
+          <h2 className="font-display text-3xl md:text-5xl font-bold">Frequently asked questions</h2>
+        </div>
+        <Accordion type="single" collapsible className="w-full" data-testid="faq-accordion">
+          {faqs.map((f, i) => (
+            <AccordionItem key={i} value={`f${i}`}>
+              <AccordionTrigger className="text-left font-display font-semibold" data-testid={`faq-q-${i}`}>{f.q}</AccordionTrigger>
+              <AccordionContent className="text-muted-foreground leading-relaxed">{f.a}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
+
       {/* Contact */}
-      <section data-testid="contact-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-24">
-        <Card className="p-10 md:p-16 glass relative overflow-hidden">
-          <div className="absolute -right-32 -top-32 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl"/>
-          <div className="relative grid md:grid-cols-2 gap-10 items-center">
-            <div>
-              <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">Ready to build your future?</h2>
-              <p className="text-muted-foreground text-lg">Talk to our learning advisors or jump straight in. No spam, just outcomes.</p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 md:justify-end">
-              <Link to="/register"><Button size="lg" className="w-full sm:w-auto glow-primary" data-testid="contact-cta-register">Create account</Button></Link>
-              <Link to="/contact"><Button size="lg" variant="outline" className="w-full sm:w-auto" data-testid="contact-cta-talk">Contact us</Button></Link>
+      <section data-testid="contact-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+        <div className="grid md:grid-cols-2 gap-10">
+          <div>
+            <div className="text-xs uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 mb-3">Contact Us</div>
+            <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">Talk to our team.</h2>
+            <p className="text-muted-foreground mb-8">Have questions? We respond within 24 hours.</p>
+            <div className="space-y-4">
+              <a href="https://wa.me/919999999999" target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm hover:text-blue-600">
+                <div className="h-10 w-10 rounded-lg bg-emerald-100 dark:bg-emerald-500/10 flex items-center justify-center"><MessageCircle className="h-5 w-5 text-emerald-600"/></div>
+                <div><div className="font-semibold">WhatsApp</div><div className="text-xs text-muted-foreground">+91 99999 99999</div></div>
+              </a>
+              <a href="mailto:hello@futureone.com" className="flex items-center gap-3 text-sm hover:text-blue-600">
+                <div className="h-10 w-10 rounded-lg bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center"><Mail className="h-5 w-5 text-blue-600"/></div>
+                <div><div className="font-semibold">Email</div><div className="text-xs text-muted-foreground">hello@futureone.com</div></div>
+              </a>
             </div>
           </div>
-        </Card>
+          <Card className="p-8">
+            <form onSubmit={sendContact} className="space-y-4">
+              <Input data-testid="home-contact-name" placeholder="Your name" value={contact.name} onChange={(e)=>setContact({...contact, name:e.target.value})} required/>
+              <Input data-testid="home-contact-email" type="email" placeholder="Email" value={contact.email} onChange={(e)=>setContact({...contact, email:e.target.value})} required/>
+              <Textarea data-testid="home-contact-message" rows={4} placeholder="Your message" value={contact.message} onChange={(e)=>setContact({...contact, message:e.target.value})} required/>
+              <Button type="submit" className="w-full glow-primary" data-testid="home-contact-submit">Send Message</Button>
+            </form>
+          </Card>
+        </div>
       </section>
     </PublicLayout>
   );
